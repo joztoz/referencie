@@ -13,7 +13,9 @@
 .stages{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:var(--gap);height:clamp(302px,28vw,451px)}
 .spot{position:relative;display:block;isolation:isolate;border-radius:var(--rad);overflow:hidden;--in:clamp(18px,1.94vw,31px)}
 .spot .art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;container-type:size}
-.spot .ghosthost img{width:min(146%,145cqh);top:59%}
+.spot .art.chart{padding:calc(var(--in) + clamp(64px,5.6vw,92px)) var(--in) calc(var(--in) - 6px)}
+.spot .chart b{font-size:min(17cqw,26cqh)}
+.spot .chart em{font-size:clamp(12px,1.05vw,17px);margin:0}
 .place{position:absolute;inset:var(--in) var(--in) auto;display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
 .place h2{font-size:clamp(24px,2.24vw,37px);letter-spacing:-.048em;line-height:1.07;font-weight:620}
 .place p{font-size:clamp(13px,1.065vw,17px);margin-top:5px;line-height:1.3;letter-spacing:-.014em;text-wrap:pretty}
@@ -58,8 +60,7 @@
 .metrics span{color:#ede8e4}
 .story:has(.ghosthost) .metrics div:last-child strong{color:#ff885d}
 @media(min-width:781px){
-.story:has(.ghosthost) .shots{display:grid;grid-template-columns:1fr 1.7fr}
-.story:has(.ghosthost) .shots .zoom:first-child{grid-column:span 2}
+.story:has(.ghosthost) .shots{display:grid;grid-template-columns:1.7fr 1fr}
 .story:has(.ghosthost) .shots .zoom{padding:0;background:#f3eee6}
 .story:has(.ghosthost) .shots .zoom img{height:100%;max-height:none;object-fit:contain}
 }
@@ -80,7 +81,6 @@
   .place p{max-width:22ch}
   .spot .phones img{top:34%}
   .spot .phones img+img{top:42%}
-  .spot .ghosthost img{top:61%;width:min(148%,136cqh)}
   .toolbar{gap:12px}
   .as-list .tile,.as-list .columns{gap:12px;grid-template-columns:1.2fr 1.45fr 1fr .68fr .92fr}
 }
@@ -95,7 +95,6 @@
   .place h2{font-size:20px}
   .place .round{width:27px;height:27px;font-size:13px}
   .place p{font-size:12px}
-  .spot .ghosthost img{top:62%;width:136cqh}
   .figures a{font-size:13px}
 }
 @media(max-width:780px){
@@ -110,7 +109,6 @@
   .case-ghosthost{grid-column:span 2;aspect-ratio:1.65;--in:clamp(17px,4.5vw,25px)}
   .place h2{font-size:clamp(17px,4vw,26px)}
   .place p{font-size:clamp(12px,2.3vw,14px)}
-  .spot .ghosthost img{width:131cqh;top:61%}
   .case-ghosthost h2{font-size:clamp(23px,5.75vw,32px)}
   .case-ghosthost .round{width:38px;height:38px;font-size:16px}
   .case-ghosthost p{font-size:clamp(13px,3.25vw,16px);max-width:none}
@@ -128,7 +126,6 @@
 }
 @media(max-width:580px){
   .case-ghosthost{aspect-ratio:1.29}
-  .spot .ghosthost img{width:134cqh;top:62%}
   .spot:not(.case-ghosthost){aspect-ratio:.86}
   .spot:not(.case-ghosthost) .round,.spot:not(.case-ghosthost) .place p{display:none}
   .spot:not(.case-ghosthost) .place:after{content:'↗';font-weight:500;line-height:1}
@@ -139,5 +136,4 @@
 @media(max-width:421px){
   .spot:not(.case-ghosthost) .place:after{display:none}
   .spot:not(.case-ghosthost) h2{font-size:clamp(16px,4.55vw,19px)}
-  .spot .ghosthost img{top:63%;width:125cqh}
 }

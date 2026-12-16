@@ -2,6 +2,8 @@
 """Builds index.html (Slovak) and en/index.html (English). Run: python3 build.py"""
 from pathlib import Path
 
+import ghstats
+
 ROOT = Path(__file__).parent
 BASE = "https://joztoz.github.io/referencie/"
 AS = "https://apps.apple.com/app/id"
@@ -27,7 +29,7 @@ def page(lang):
         return f'''<a class="web" href="{url}" {new}><div class="im"><img src="{A}web-{img}.webp" alt="" loading="lazy"></div><div class="tx"><h3>{name}</h3><p>{text}</p><span class="go">{go}</span></div></a>'''
 
     def shelf():
-        items = [("", "map3d-crop"), ("dev", "clima-02-detail"), ("", "web-acmont"), ("", "foldguess"), ("", "panel-pv"), ("", "web-hostel"),
+        items = [("dev cf", "cafe-wallet-" + t("sk", "en")), ("", "web-acmont"), ("dev", "clima-02-detail"), ("", "foldguess"), ("", "panel-pv"), ("", "web-hostel"),
                  ("obj", "hw2"), ("", "mathrace"), ("", "web-taxdrive"), ("dev ac", "ac-home"), ("", "foldfail"), ("obj", "hw1")]
         return "".join(f'<li class="{c}"><img src="{A}{i}.webp" alt=""></li>' for c, i in items)
 
@@ -156,8 +158,13 @@ def page(lang):
 <section id="ghosthost">
 <div class="case gh"><div class="top"><div><h2>GhostHost</h2></div><div>
 <p>{t("Systém na mieru pre Schöndorf Hostel v Bratislave. Rezervácia, check-in v mobile, jeden kód na bránu, izbu aj skrinku, platby a upratovanie.", "A custom system for Schöndorf Hostel in Bratislava. Booking, check-in on the phone, one code for the gate, room and locker, payments and cleaning.")}</p>
-<div class="acts"><a class="btn light" href="{GH}" {new}>{t("Ako to funguje", "How it works")}</a><a class="btn line" href="{MAP}" {new}>{t("Otvoriť 3D mapu", "Open the 3D map")}</a></div></div></div>
-<div class="map"><picture><source media="(max-width:760px)" srcset="{A}map3d-crop.webp"><img src="{A}map3d.webp" width="2200" height="1375" alt="{t("Interaktívna 3D mapa hostela s budovami, dvorom a kaviarňou", "Interactive 3D map of the hostel with its buildings, courtyard and café")}"></picture></div></div>
+<div class="acts"><a class="btn light" href="{GH}" {new}>{t("Ako to funguje", "How it works")}</a></div></div></div>
+<div class="use"><figure><figcaption><b>{ghstats.share(sk)}</b><span>{t("otvorení dverí z mobilu je medzi 20:00 a 8:00. Vtedy, keď by recepcia potrebovala večernú a nočnú zmenu.", "of phone door openings happen between 20:00 and 8:00, when a reception desk would need evening and night shifts.")}</span></figcaption>
+{ghstats.bars(sk)}
+<p class="src"><i></i>{t("večer a noc", "evening and night")} <i></i>{t("deň", "day")}<span>{t(f"{ghstats.total(sk)} otvorení za 29 dní, 17. 11. – 15. 12. 2026", f"{ghstats.total(sk)} openings in 29 days, 17 Nov – 15 Dec 2026")}</span></p></figure>
+<dl><div><dt>{t("nočných zmien. Hosť sa ubytuje aj o druhej ráno a nikto naňho nečaká.", "night shifts. Guests check in at 2 a.m. and nobody has to wait up for them.")}</dt><dd>0</dd></div>
+<div><dt>{t("prístupových kódov systém každých 15 minút porovná so zámkami.", "access codes are compared with the locks every 15 minutes.")}</dt><dd>~240</dd></div>
+<div><dt>{t("je interval, v ktorom sa platby párujú s rezerváciami. Nikto ich neprepisuje.", "is how often payments are matched to bookings. Nobody retypes them.")}</dt><dd>10&nbsp;min</dd></div></dl></div></div>
 <div class="trio">
 <div class="tile"><div class="tx"><h3>{t("Jeden kód na všetko", "One code for everything")}</h3><p>{t("Platí len počas pobytu a po odchode sám zanikne.", "Valid only for the stay, gone after check-out.")}</p></div><div class="im"><img class="cover" src="{A}lock.webp" alt="{t("Kódový zámok na dverách izby", "Keypad lock on a room door")}" loading="lazy"></div></div>
 <div class="tile ai"><div class="tx"><h3>{t("AI agenti odpovedajú hosťom", "AI agents answer guests")}</h3><p>{t("Nonstop a na siedmich kanáloch.", "Around the clock, on seven channels.")}</p></div><div class="big"><b>82&nbsp;%</b><span>{t("správ odchádza bez zásahu človeka. Polovica odpovedí na chate príde do 20 sekúnd. Merané 23. 8. – 11. 11. 2026.", "of messages go out without a human. The median reply on chat takes 20 seconds. Measured 23 Aug – 11 Nov 2026.")}</span></div></div>

@@ -1,4 +1,9 @@
 """Bilingual project catalogue. Each entry supplies both the tile and its detail page."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import ghstats
+
 EMAIL = "apps@maddog.sk"
 FEATURED = ["climapilot", "cafe", "terminals", "acmont", "home", "taxdrive"]
 ORDER = ["ghosthost", *FEATURED, "shiftnest", "samsung", "map", "foldguess", "snet",
@@ -38,8 +43,8 @@ def catalogue(lang):
         hostel,
         t('Ako ubytovať hosťa aj uprostred noci bez toho, aby naňho niekto čakal s kľúčmi? Pre Schöndorf Hostel sme prepojili rezervácie, platby, online check-in a elektronické zámky do jedného systému.',
           'How do you welcome someone at midnight without keeping a person on duty to hand over the keys? For Schöndorf Hostel, we connected bookings, payments, mobile check-in and electronic locks in a single system.'),
-        'map', ('map3d', 'lock', 'kiosk'), year=t('Od roku 2019', 'Since 2019'),
-        links=((t('Ako funguje GhostHost', 'How GhostHost works'), 'https://schoendorf.sk/ghosthost'), (maptext, mapurl)),
+        'chart', ('kiosk', 'lock'), year=t('Od roku 2019', 'Since 2019'),
+        links=((t('Ako funguje GhostHost', 'How GhostHost works'), 'https://schoendorf.sk/ghosthost'),),
         facts=((t('4 000+', '4,000+'), t('rezervácií ročne', 'bookings a year')),
                ('16', t('jazykov pre hostí', 'guest languages')),
                (t('82 %', '82%'), t('správ bez zásahu človeka¹', 'of messages sent automatically¹'))),
@@ -47,8 +52,11 @@ def catalogue(lang):
             (t('Pred príchodom', 'Before arrival'), t('Hosť zaplatí a vyplní údaje v mobile. Dostane osobný kód, ktorý platí len počas jeho pobytu.', 'Guests pay and check in on their phones. Each guest gets a personal code that works only during their stay.')),
             (t('Od brány až k posteli', 'From the gate to the bed'), t('Jediný kód otvorí bránu, izbu aj skrinku. Ak sa hosť potrebuje zorientovať, na kiosku si otvorí 3D mapu budovy.', 'One code opens the gate, room and locker. A kiosk with a 3D map helps guests find their way through the building.')),
             (t('Počas pobytu', 'During the stay'), t('AI agenti odpovedajú cez sedem kanálov. Polovica odpovedí v chate príde do 20 sekúnd.¹', 'AI agents reply across seven channels. Half of chat replies arrive within 20 seconds.¹')),
+            (t('Večer a v noci', 'Evenings and nights'), t(f'Medzi 20:00 a 8:00 pripadá {ghstats.share(True)} otvorení dverí z mobilu. Na hostí pritom v noci nikto nečaká.²', f'Between 20:00 and 8:00 the hostel sees {ghstats.share(False)} of all phone door openings, with nobody on a night shift.²')),
+            (t('Na pozadí', 'Behind the scenes'), t('Približne 240 prístupových kódov systém každých 15 minút porovná so zámkami. Platby páruje s rezerváciami každých 10 minút.', 'Around 240 access codes are compared with the locks every 15 minutes. Payments are matched to bookings every 10 minutes.')),
             (t('Po odchode', 'After check-out'), t('Prístupový kód prestane platiť a personál má v systéme plán upratovania.', 'The code expires automatically and staff can see the cleaning schedule in the same system.')),
-            ('', t('¹ Údaje o komunikácii s hosťami sme merali od 23. augusta do 11. novembra 2026.', '¹ Guest messaging figures cover 23 August to 11 November 2026.'))
+            ('', t('¹ Údaje o komunikácii s hosťami sme merali od 23. augusta do 11. novembra 2026.', '¹ Guest messaging figures cover 23 August to 11 November 2026.')),
+            ('', t(f'² Spolu {ghstats.total(True)} otvorení za 29 dní, od 17. novembra do 15. decembra 2026.', f'² {ghstats.total(False)} openings in 29 days, 17 November to 15 December 2026.'))
         ], related='terminals')
 
     add('climapilot', 'apps', 'ClimaPilot',

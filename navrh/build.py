@@ -4,6 +4,10 @@ Run: python3 build.py
 """
 from html import escape
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import ghstats
 
 ROOT = Path(__file__).parent
 SITE_BASE = "https://joztoz.github.io/referencie/"
@@ -39,7 +43,7 @@ def page(lang: str) -> str:
 
     # Ribbon showcase items (all clickable -> jump directly to section)
     ribbon_items = [
-        ("#systems", "", "map3d-crop", "GhostHost 3D"),
+        ("#systems", "", "kiosk", t("Kiosk pre hostí", "Guest kiosk")),
         ("#apps", "phone-thumb", "clima-01-installations", "ClimaPilot"),
         ("#web", "", "web-acmont", "ACmont.sk"),
         ("#systems", "", "cafe", "Schöndorf Café"),
@@ -262,8 +266,8 @@ def page(lang: str) -> str:
         </div>
 
         <div class="hero-bento">
-          <a class="hb-card tall" href="#systems">
-            <img class="hb-img" src="{A}map3d-crop.webp" alt="{t("3D mapa GhostHost", "GhostHost 3D map")}">
+          <a class="hb-card tall data" href="#systems">
+            <div class="hb-data"><b>{ghstats.share(sk)}</b><p>{t("otvorení dverí z mobilu je medzi 20:00 a 8:00", "of phone door openings happen between 20:00 and 8:00")}</p>{ghstats.bars(sk)}</div>
             <div class="hb-overlay">
               <span class="hb-tag">{t("Systém · Od 2019", "System · Since 2019")}</span>
               <span class="hb-title">GhostHost {SVG_ARROW_NE}</span>
@@ -323,29 +327,34 @@ def page(lang: str) -> str:
               <h3>GhostHost</h3>
             </div>
             <div>
-              <p>{t("Kompletný systém pre hostel v Bratislave bez klasickej recepcie. Rezervácia, online check-in v mobile, jediný kód na bránu, izbu aj skrinku, platby, 3D navigácia a plán upratovania.", "A complete system for a Bratislava hostel with no front desk. Direct booking, mobile check-in, one code for the gate, room and locker, payments, 3D wayfinding and housekeeping.")}</p>
+              <p>{t("Kompletný systém pre hostel v Bratislave bez klasickej recepcie. Rezervácia, online check-in v mobile, jediný kód na bránu, izbu aj skrinku, platby a plán upratovania.", "A complete system for a Bratislava hostel with no front desk. Direct booking, mobile check-in, one code for the gate, room and locker, payments and housekeeping.")}</p>
               <div class="gh-actions">
                 <a class="btn btn-light" href="{GH}" {ext}>{t("Ako funguje GhostHost", "How GhostHost works")} {SVG_ARROW_NE}</a>
-                <a class="btn btn-outline-dark" href="{MAP}" {ext}>{t("Otvoriť 3D mapu", "Explore 3D map")} {SVG_ARROW_NE}</a>
               </div>
             </div>
           </div>
 
           <div class="stage-bar">
             <div class="tab-group" role="tablist" aria-label="{t("Ukážky GhostHost", "GhostHost previews")}">
-              <button class="tab-btn" role="tab" aria-selected="true" data-stage-tab="map">{t("Interaktívna 3D mapa", "Interactive 3D map")}</button>
+              <button class="tab-btn" role="tab" aria-selected="true" data-stage-tab="data">{t("Čísla z prevádzky", "Usage data")}</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-stage-tab="kiosk">{t("Dotykový kiosk", "Touchscreen kiosk")}</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-stage-tab="lock">{t("Kódový zámok", "Smart door lock")}</button>
             </div>
-            <span class="stage-hint">{t("Kliknutím na obrázok zväčšíte náhľad", "Click image for full-screen view")}</span>
+            
           </div>
 
           <div class="gh-stage">
-            <div class="gh-panel" data-stage-panel="map">
-              <button class="zoom-btn" style="height:100%" data-zoom-src="{A}map3d.webp" data-zoom-cap="{escape(t("GhostHost – interaktívna 3D mapa budov, nádvoria a kaviarne", "GhostHost – interactive 3D map of buildings, courtyard and café"))}">
-                <picture><source media="(max-width:720px)" srcset="{A}map3d-crop.webp"><img src="{A}map3d.webp" alt="{t("Interaktívna 3D mapa hostela", "Interactive 3D hostel map")}"></picture>
-                {zoom_overlay("map3d", "")}
-              </button>
+            <div class="gh-panel gh-data" data-stage-panel="data">
+              <div class="ghd-main">
+                <p class="ghd-head"><b>{ghstats.share(sk)}</b><span>{t("otvorení dverí z mobilu je medzi 20:00 a 8:00. Vtedy, keď by recepcia potrebovala večernú a nočnú zmenu.", "of phone door openings happen between 20:00 and 8:00, when a reception desk would need evening and night shifts.")}</span></p>
+                {ghstats.bars(sk)}
+                <p class="ghd-src"><i></i>{t("večer a noc", "evening and night")}<i></i>{t("deň", "day")}<span>{t(f"{ghstats.total(sk)} otvorení za 29 dní, 17. 11. – 15. 12. 2026", f"{ghstats.total(sk)} openings in 29 days, 17 Nov – 15 Dec 2026")}</span></p>
+              </div>
+              <ul class="ghd-side">
+                <li><b>0</b>{t("nočných zmien. Hosť sa ubytuje aj o druhej ráno.", "night shifts. Guests check in even at 2 a.m.")}</li>
+                <li><b>~240</b>{t("prístupových kódov systém každých 15 minút porovná so zámkami.", "access codes are compared with the locks every 15 minutes.")}</li>
+                <li><b>10&nbsp;min</b>{t("je interval, v ktorom sa platby párujú s rezerváciami.", "is how often payments are matched to bookings.")}</li>
+              </ul>
             </div>
             <div class="gh-panel fit-kiosk" data-stage-panel="kiosk" hidden>
               <button class="zoom-btn" style="height:100%" data-zoom-src="{A}kiosk.webp" data-zoom-cap="{escape(t("GhostHost – dotykový kiosk s informáciami a navigáciou k posteli", "GhostHost – touchscreen kiosk with info and wayfinding"))}">

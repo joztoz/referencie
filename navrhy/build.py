@@ -4,6 +4,7 @@ from pathlib import Path
 import hybrid
 from posixpath import relpath
 from content import catalogue, EMAIL, FEATURED
+import ghstats
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://joztoz.github.io/referencie'
@@ -65,8 +66,9 @@ def generate(lang, version):
                 inside = graphic(k)
             elif kind == 'stat':
                 inside = '<b>'+t('82 %','82%')+'</b>'
-            elif kind == 'map':
-                inside = img('map3d-crop',eager=first)
+            elif kind == 'chart':
+                note = t('otvorení dverí z mobilu je medzi 20:00 a 8:00','of phone door openings happen between 20:00 and 8:00')
+                inside = f'<b>{ghstats.share(sk)}</b><em>{note}</em>' + ghstats.bars(sk).replace('<div','<span').replace('</div>','</span>')
             else:
                 count = 2 if kind in ('phones','units','watch','panels') else 1
                 inside = ''.join(img(i,eager=first) for i in pictures[:count])
@@ -193,7 +195,8 @@ def generate(lang, version):
             gallery = ''
             if p['images']:
                 zoom = t('Zväčšiť ukážku', 'Enlarge preview')
-                cover = f'<a class="zoom cover" aria-label="{zoom} · {alt(p["images"][0],lang,p["name"])}" href="{link("assets/"+p["images"][0]+".webp")}">{cover}<span class="round">{icon("zoom")}</span></a>'
+                if p['visual'] != 'chart':
+                    cover = f'<a class="zoom cover" aria-label="{zoom} · {alt(p["images"][0],lang,p["name"])}" href="{link("assets/"+p["images"][0]+".webp")}">{cover}<span class="round">{icon("zoom")}</span></a>'
                 pictures = ''
                 for fn in p['images']:
                     caption = alt(fn,lang,p['name'])
