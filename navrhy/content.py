@@ -9,7 +9,7 @@ FEATURED = ["climapilot", "cafe", "terminals", "acmont", "home", "taxdrive"]
 ORDER = ["ghosthost", *FEATURED, "shiftnest", "samsung", "map", "foldguess", "snet",
          "messages", "hostel", "mathrace", "taxdrive-web", "solar", "frogs",
          "climapilot-web", "wallet", "foldfail", "probes", "building", "heat",
-         "garden", "network", "dispatcher", "winko", "booking"]
+         "garden", "network", "dispatcher", "winko"]
 
 def catalogue(lang):
     sk = lang == 'sk'
@@ -172,9 +172,6 @@ def catalogue(lang):
     add('winko','apps','Winko',t('AI pomocník pre Mac','An AI assistant for Mac'),own,
         t('Winko navrhne odpoveď na e-mail, preloží označený text alebo pomôže nájsť informácie v dokumentoch na Macu.', 'Winko drafts email replies, translates selected text and helps find information in documents on a Mac.'),
         'browser',('winko',),state=lab,related='dispatcher')
-    add('booking','web',t('Rezervačná platforma','Booking platform'),t('Prenájom na hodiny, dni aj noci','Rentals by the hour, day or night'),t('Súkromný klient','Private client'),
-        t('Pripravujeme rezervačný kalendár, v ktorom sa dajú objekty prenajať na rôzne dlhý čas. Súčasťou sú platby, faktúry, darčekové poukazy aj administrácia.', 'We are building a booking calendar for properties rented for different lengths of time. The platform includes payments, invoicing, gift vouchers and an admin panel.'),
-        'graphic',state=lab,related='ghosthost')
 
     minis = [
         (t("Ping pong počítadlo", "Ping pong counter"), "2023", t("Jeden iPhone ovláda skóre, druhé zariadenie ho ukazuje ako tabuľa.", "One iPhone keeps the score, a second device shows it as a scoreboard.")),

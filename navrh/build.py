@@ -129,7 +129,6 @@ def page(lang: str) -> str:
         ("hardware", "live", t("Sieť UniFi", "UniFi network"), t("Wi-Fi sieť pre hostí aj zariadenia s dvomi nezávislými prípojkami", "Wi-Fi for guests and devices with dual independent WAN uplinks"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         ("apps", "dev", "Dispatcher", t("iPhone, Apple Watch a CarPlay — plánovanie dňa hlasom", "iPhone, Apple Watch and CarPlay — voice day planning"), t("Vlastný produkt", "In-house"), "2026", t("Vo vývoji", "In development")),
         ("apps", "dev", "Winko", t("AI pomocník pre Mac na e-maily, preklady a dokumenty", "AI helper for Mac for email replies, translations and docs"), t("Vlastný produkt", "In-house"), "2026", t("Vo vývoji", "In development")),
-        ("web", "dev", t("Rezervačná platforma", "Booking platform"), t("Prenájom objektov na hodiny, dni aj noci, platby a faktúry", "Property rentals by hour, day or night with payments and invoicing"), t("Súkromný klient", "Private client"), "2026", t("Vo vývoji", "In development")),
     ]
 
     counts = {
@@ -176,8 +175,6 @@ def page(lang: str) -> str:
         (t("SMS na platbu", "SMS to payment"), "2017", t("Z platobnej SMS automaticky vytiahne IBAN.", "Extracts the IBAN straight out of a payment text message.")),
     ]
 
-    cal_pattern = "bh.b..h" ".bb.h.b" "h..bb.." "b.h..bb" ".bb.b.h"
-    cal_cells = "".join(f'<i{" class=" + c if c in "bh" else ""}></i>' for c in cal_pattern)
 
     title = t("appFun – Portfólio: aplikácie, weby, systémy a elektronika", "appFun – Portfolio: apps, websites, systems & electronics")
     desc = t(
@@ -761,7 +758,7 @@ def page(lang: str) -> str:
           <span class="eyebrow"><span class="num">05</span> / {t("Na čom pracujeme", "In the works")}</span>
           <h2>{t("Nové produkty v príprave.", "Next-generation products in development.")}</h2>
         </div>
-        <p>{t("Aktuálne vyvíjané aplikácie a platformy na rok 2026 pre Apple ekosystém a prenájom priestorov.", "Active 2026 products currently being built for the Apple ecosystem and flexible property rentals.")}</p>
+        <p>{t("Aplikácie, ktoré práve vyvíjame pre iPhone, Apple Watch, CarPlay a Mac.", "Apps we are currently building for iPhone, Apple Watch, CarPlay and Mac.")}</p>
       </div>
 
       <div class="lab-grid">
@@ -793,17 +790,6 @@ def page(lang: str) -> str:
             <p>{t("Natívny AI pomocník pre Mac. Navrhne odpoveď na e-mail, preloží označený text a pomôže nájsť informácie vo vašich dokumentoch.", "A native AI assistant for Mac that drafts email replies, translates selected text and searches your local documents.")}</p>
           </div>
         </article>
-
-        <article class="lab-card reveal">
-          <div class="lab-stage cal-bg" aria-hidden="true">
-            <div class="cal-grid">{cal_cells}</div>
-          </div>
-          <div class="lab-body">
-            <span class="status-chip"><i class="dot amber"></i>{t("Vo vývoji", "In development")}</span>
-            <h3>{t("Rezervačná platforma", "Booking platform")}</h3>
-            <p>{t("Prenájom objektov na hodiny, dni aj noci s platbami, automatickými faktúrami, darčekovými poukazmi a administráciou.", "Flexible rentals by the hour, day or night with built-in payments, invoicing, gift vouchers and admin tools.")}</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -814,7 +800,7 @@ def page(lang: str) -> str:
       <div class="sec-head">
         <div>
           <span class="eyebrow"><span class="num">06</span> / {t("Kompletný prehľad", "Complete index")}</span>
-          <h2>{t("Všetkých 29 projektov na jednom mieste.", "All 29 projects at a glance.")}</h2>
+          <h2>{t(f"Všetkých {len(rows)} projektov na jednom mieste.", f"All {len(rows)} projects at a glance.")}</h2>
         </div>
         <p>{t("Filtrujte podľa oblasti alebo vyhľadajte konkrétny projekt, klienta či technológiu.", "Filter by discipline or search across projects, clients and technologies.")}</p>
       </div>

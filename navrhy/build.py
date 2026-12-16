@@ -22,7 +22,6 @@ def graphic(k):
         'building':'M7 86h86M15 86V31L54 9v77M54 32h29v54M29 36v5m12-11v5M29 53v5m12-11v5M29 70v5m12-11v5M68 46v5m0 13v5',
         'garden':'M50 92V50Q50 23 10 23Q10 66 50 66 M50 50Q47 11 90 9Q90 50 50 50 M50 66 29 44 M50 50l20-20',
         'heat':'M60 18a10 10 0 0 0-20 0v41a18 18 0 1 0 20 0ZM50 37v39m23-55h11M73 33h6M73 45h11',
-        'booking':'M12 23q0-5 5-5h66q5 0 5 5v60q0 5-5 5H17q-5 0-5-5ZM12 39h76M32 9v18m36-18v18M32 62l12 11 24-22',
         'wallet':'M14 31 71 9q6-2 6 6v14M6 40Q6 29 17 29h64q8 0 8 8v12M89 71v9q0 8-8 8H17Q6 88 6 77ZM94 49H70a11 11 0 1 0 0 22h24ZM72 60h1'
     }
     return f'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="{shapes[k]}"/></svg>'
@@ -76,7 +75,7 @@ def generate(lang, version):
 
         def tile(p):
             k, cat = p['key'],p['category']
-            tag = t('Vo vývoji','In development') if k in ('dispatcher','winko','booking') else categories[cat]
+            tag = t('Vo vývoji','In development') if k in ('dispatcher','winko') else categories[cat]
             if k == 'terminals':
                 tag += t(' · Nasadzujeme',' · Rolling out')
             return f'''<li data-category="{cat}" data-key="{k}" class="{'pick' if k in picks else 'more'}">

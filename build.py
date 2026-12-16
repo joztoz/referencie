@@ -84,7 +84,6 @@ def page(lang):
         (t("Sieť UniFi", "UniFi network"), t("Wi-Fi pre hostí a zariadenia, dve nezávislé linky", "Wi-Fi for guests and devices, two independent uplinks"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         ("Dispatcher", t("iPhone, Apple Watch a CarPlay, plánovanie hlasom", "iPhone, Apple Watch and CarPlay, planning by voice"), t("Vlastný produkt", "Own product"), "2026", t("Vo vývoji", "In development")),
         ("Winko", t("AI pomocník pre Mac", "AI helper for Mac"), t("Vlastný produkt", "Own product"), "2026", t("Vo vývoji", "In development")),
-        (t("Rezervačná platforma", "Booking platform"), t("Kalendár, platby, faktúry, poukazy", "Calendar, payments, invoices, vouchers"), t("Súkromný klient", "Private client"), "2026", t("Vo vývoji", "In development")),
     ]
     tr = "".join(
         f'<tr><th scope="row">{n}</th><td>{d}</td><td class="w">{w}</td><td class="y">{y}</td><td class="s">'
@@ -107,8 +106,6 @@ def page(lang):
     ]
     mini = "".join(f'<li><h3>{n}</h3><span>{y}</span><p>{d}</p></li>' for n, y, d in minis)
 
-    cal = "bh.b..h" ".bb.h.b" "h..bb.." "b.h..bb" ".bb.b.h"
-    cells = "".join(f'<i{" class=" + c if c in "bh" else ""}></i>' for c in cal)
     title = t("appFun – referencie: aplikácie, weby a systémy", "appFun – selected work: apps, websites and systems")
     desc = t("Aplikácie, weby, inteligentné budovy a elektronika na mieru pre firmy, prevádzky a domácnosti. Ukážky projektov, ktoré sú v prevádzke.",
              "Apps, websites, smart buildings and custom electronics for companies, venues and homes. A selection of projects in daily use.")
@@ -236,10 +233,9 @@ def page(lang):
 
 <section id="lab">
 <div class="sec"><h2>{t("Na čom pracujeme", "In the works")}</h2></div>
-<div class="trio lab" style="margin-top:0">
+<div class="duo lab" style="margin-top:0">
 <div class="tile disp"><div class="tx"><h3>Dispatcher</h3><p>{t("Nadiktujete úlohy a aplikácia ich rozloží do voľného času v kalendári. iPhone, Apple Watch a CarPlay.", "Dictate your tasks and the app fits them into free time in your calendar. iPhone, Apple Watch and CarPlay.")}</p></div><div class="im"><img class="ph" src="{A}dispatcher.webp" alt="{t("Plán dňa v aplikácii Dispatcher", "Day plan in Dispatcher")}" loading="lazy"><img class="wt" src="{A}dispatcher-watch.webp" alt="{t("Dispatcher na Apple Watch", "Dispatcher on Apple Watch")}" loading="lazy"></div></div>
 <div class="tile wk"><div class="tx"><h3>Winko</h3><p>{t("AI pomocník pre Mac. Navrhne odpoveď, preloží označený text a hľadá vo vašich dokumentoch.", "An AI helper for Mac. It drafts replies, translates selected text and searches your documents.")}</p></div><div class="im"><img src="{A}winko.webp" alt="{t("Winko píše návrh odpovede na e-mail", "Winko drafting an e-mail reply")}" loading="lazy"></div></div>
-<div class="tile rez"><div class="tx"><h3>{t("Rezervačná platforma", "Booking platform")}</h3><p>{t("Prenájom objektov na noc, deň alebo hodinu. Platby, faktúry, darčekové poukazy a administrácia.", "Rentals by the night, day or hour. Payments, invoices, gift vouchers and an admin panel.")}</p></div><div class="im" aria-hidden="true"><div class="cal">{cells}</div></div></div>
 </div>
 </section>
 
