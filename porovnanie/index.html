@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>appFun · Porovnanie portfólií A, B a C</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../navrhy/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(../assets/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(../assets/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+*{box-sizing:border-box}
+body{margin:0;color:#242422;background:#e8e8e5;font:14px/1.4 Inter,system-ui,sans-serif}
+header,.switch,nav,.head,.head a,.head div,h1{display:flex;align-items:center}
+header{background:#fff;gap:14px;padding:13px 20px;justify-content:space-between;border-bottom:1px solid #d5d4ce}
+h1{font-size:20px;letter-spacing:-.05em;margin:0;font-weight:720;gap:7px}
+h1 img{width:24px}
+h1 span{margin-left:7px;color:#686761;font-weight:480;font-size:16px;letter-spacing:-.03em}
+nav{gap:14px;flex-wrap:wrap}
+.switch{background:#eeedea;border-radius:10px;padding:3px}
+button,select{color:#4b4a47;font:inherit;font-weight:530;font-size:13px;background:transparent;border:0;border-radius:8px;cursor:pointer;padding:7px 12px}
+select{max-width:145px;background:#eeedea;min-height:38px;display:none}
+button[aria-pressed=true]{color:white;background:#242422}
+button:hover:not([aria-pressed=true]){background:#e2e1de}
+main{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:16px;padding:0 16px 16px;height:calc(100dvh - var(--h,70px));margin:auto}
+section{display:flex;flex-direction:column;min-height:0;align-items:center}
+[hidden]{display:none!important}
+.head{width:100%;height:52px;flex:none;justify-content:space-between;font-size:13px;font-weight:580;gap:10px}
+.head div{gap:9px}
+.head b{background:#fff;border-radius:7px;width:25px;height:25px;display:grid;place-items:center}
+section[data-id=b] .head b{background:#212326;color:white}
+section[data-id=c] .head b{background:#c94416;color:white}
+.head a{color:#4c4a43;text-decoration:none;font-size:13px;font-weight:470;gap:4px}
+.head a:hover{text-decoration:underline}
+.frame{flex:1;min-height:0;overflow:hidden;border:1px solid #d0cfc8;border-radius:12px;width:100%;background:#fff;box-shadow:0 6px 26px #3633310c}
+iframe{border:none;display:block;transform-origin:top left;background:#fff}
+.mobile section>*{max-width:392px}
+.mobile main{max-width:calc(440px * var(--cols) + 32px)}
+@media(max-width:1130px){h1 span{display:none}header{padding:10px 12px;gap:6px}nav{gap:8px}main{gap:8px;padding:0 8px 8px}button{padding:8px 10px}.head{font-size:12px}.head a{font-size:12px}.head div{gap:5px}.head b{width:21px;height:21px}.head a span{display:none}}
+@media(max-width:925px){h1{display:none}nav{justify-content:space-between;width:100%}.head div span{display:none}.head{height:42px}}
+@media(max-width:740px){select{display:block}.variations{display:none}button{font-size:12px;padding:9px 7px}.head a{font-size:11px}}
+@media(max-width:410px){header{padding:7px 6px}select{font-size:12px;width:97px;padding-inline:5px}nav{gap:2px}.switch{padding:2px}button{padding-inline:6px}}
+@media(max-width:350px){.head{gap:0}select{width:82px}button{padding-inline:5px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><h1><img src="../navrhy/favicon.svg" alt="">appFun<span>Porovnanie portfólií</span></h1>
+<nav aria-label="Nastavenia náhľadu">
+<div class="switch variations" data-name="view" role="group" aria-label="Zobrazené verzie">
+<button value="abc">Všetky</button><button value="ab">A + B</button><button value="ac">A + C</button><button value="bc">B + C</button>
+<button value="a">A</button><button value="b">B</button><button value="c">C</button>
+</div>
+<select aria-label="Zobrazené verzie"><option value="abc">A + B + C</option><option value="ab">A + B</option><option value="ac">A + C</option><option value="bc">B + C</option><option value="a">Verzia A</option><option value="b">Verzia B</option><option value="c">Verzia C</option></select>
+<div class="switch" data-name="size" role="group" aria-label="Displej"><button value="desktop">Počítač</button><button value="mobile">Mobil</button></div>
+<div class="switch" data-name="lang" role="group" aria-label="Jazyk"><button value="sk">SK</button><button value="en">EN</button></div>
+</nav></header>
+<main>
+<section data-id="a"><div class="head"><div><b>A</b><span>Pôvodná verzia</span></div><a href="../" target="_blank" rel="noopener">Otvoriť<span>samostatne</span> ↗</a></div>
+<div class="frame"><iframe title="Pôvodné portfólio"></iframe></div></section>
+<section data-id="b"><div class="head"><div><b>B</b><span>Prvý návrh</span></div><a href="../b/" target="_blank" rel="noopener">Otvoriť<span>samostatne</span> ↗</a></div>
+<div class="frame"><iframe title="Prvý návrh portfólia"></iframe></div></section>
+<section data-id="c"><div class="head"><div><b>C</b><span>Kombinovaná verzia</span></div><a href="../c/" target="_blank" rel="noopener">Otvoriť<span>samostatne</span> ↗</a></div>
+<div class="frame"><iframe title="Kombinované portfólio"></iframe></div></section>
+</main>
+<script>
+const small=innerWidth<740;
+const query=new URLSearchParams(location.search);
+const state={view:small?'c':'abc',size:small?'mobile':'desktop',lang:'sk'};
+const main=document.querySelector('main');
+const sections=Array.from(document.querySelectorAll('section'));
+const controls=document.querySelectorAll('button');
+const select=document.querySelector('select');
+const origins={a:'../',b:'../b/',c:'../c/'};
+for(const btn of controls){
+  const key=btn.parentElement.dataset.name;
+  if(query.get(key)===btn.value)state[key]=btn.value;
+}
+function resize(){
+ document.body.style.setProperty('--h',document.querySelector('header').offsetHeight+'px');
+ for(const section of sections){
+   if(section.hidden)continue;
+   const frame=section.querySelector('iframe');
+   const el=frame.parentElement;
+   if(!el.clientWidth||!el.clientHeight)continue;
+   const vw=state.size==='mobile'?390:Math.max(1280,el.clientWidth);
+   const scale=el.clientWidth/vw;
+   frame.style.width=vw+'px';
+   frame.style.height=Math.ceil(el.clientHeight/scale)+'px';
+   frame.style.transform='scale('+scale+')';
+ }
+}
+function draw(){
+ for(const b of controls)b.setAttribute('aria-pressed',String(state[b.parentElement.dataset.name]===b.value));
+ select.value=state.view;
+ main.style.setProperty('--cols',state.view.length);
+ document.body.classList.toggle('mobile',state.size==='mobile');
+ for(const s of sections)s.hidden=!state.view.includes(s.dataset.id);
+ resize();
+ for(const s of sections){
+   if(s.hidden)continue;
+   const frame=s.querySelector('iframe');
+   const src=origins[s.dataset.id]+(state.lang==='en'?'en/':'')+'index.html';
+   if(frame.getAttribute('src')!==src)frame.setAttribute('src',src);
+   s.querySelector('a').href=src;
+ }
+}
+function change(key,value){
+ state[key]=value;
+ draw();
+ if(location.protocol!=='file:')history.replaceState(null,'','?'+new URLSearchParams(state));
+}
+for(const btn of controls)btn.onclick=()=>change(btn.parentElement.dataset.name,btn.value);
+select.onchange=()=>change('view',select.value);
+window.addEventListener('resize',resize);
+document.fonts.ready.then(resize);
+draw();
+</script>
+</body></html>
