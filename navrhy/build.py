@@ -229,6 +229,8 @@ def alt(name,lang,title):
         'lock':('Kódový zámok na dverách','Keypad door lock'),
         'kiosk':('Ponuka dotykového kiosku','Touchscreen kiosk menu'),
         'cafe':('Interiér kaviarne Schöndorf','Inside Schöndorf Café'),
+        'cafe-credit-sk':('Kredit v kaviarni s platobným QR kódom, ukážkové údaje','Café credit with a payment QR code, sample data'),
+        'cafe-wallet-sk':('Karta kaviarne v Apple Wallet, ukážkové údaje','Café card in Apple Wallet, sample data'),
         'hw1':('Kryt terminálu na bránu','Gate terminal enclosure'),
         'hw2':('Kryt terminálu na skrinky','Locker terminal enclosure'),
         'hw3':('Kryt čítačky QR kódov','QR reader enclosure'),
@@ -246,7 +248,7 @@ def alt(name,lang,title):
         'dispatcher-watch':('Úlohy na Apple Watch','Tasks on Apple Watch'),
         'web-taxdrive':('Jazdy vo webovej aplikácii','Trip history in the web app')
     }
-    return names.get(name,('Ukážka projektu '+title,title+' preview'))[lang=='en']
+    return names.get(name.replace('-en','-sk') if name.startswith('cafe-') else name,('Ukážka projektu '+title,title+' preview'))[lang=='en']
 
 if __name__ == '__main__':
     (ROOT/'navrhy/favicon.svg').write_text(MARK, encoding='utf-8')

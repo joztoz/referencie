@@ -19,9 +19,9 @@
 .place p{font-size:clamp(13px,1.065vw,17px);margin-top:5px;line-height:1.3;letter-spacing:-.014em;text-wrap:pretty}
 .place .round{width:clamp(33px,3vw,48px);height:clamp(33px,3vw,48px);background:#fff;font-size:clamp(15px,1.32vw,20px);color:var(--ink)}
 .case-cafe,.case-climapilot{color:#fff}
-.case-cafe .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,15,6,.79),rgba(40,20,7,.58) 28%,transparent 62%)}
 .case-cafe img{object-position:49% 60%}
 .spot .phones{background:linear-gradient(140deg,#102848 0%,#124c90 67%,#287fd5)}
+.spot .art.phones.cafe{background:linear-gradient(#22130af0,#2b1a0fb3 34%,#2b1a0f66),url(../assets/cafe.webp) center/cover}
 .spot .phones img{top:29%;left:5%;width:47%;border:1.38cqw solid #101519;box-shadow:0 6cqw 10cqw #0013276b;border-radius:7.25cqw}
 .spot .phones img+img{top:40%;left:55%}
 .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin:clamp(30px,3vw,50px) 0 clamp(76px,7vw,108px)}
@@ -132,7 +132,6 @@
   .spot:not(.case-ghosthost){aspect-ratio:.86}
   .spot:not(.case-ghosthost) .round,.spot:not(.case-ghosthost) .place p{display:none}
   .spot:not(.case-ghosthost) .place:after{content:'↗';font-weight:500;line-height:1}
-  .case-cafe .photo:after{background:linear-gradient(180deg,#201007cb,transparent 58%)}
   .spot .phones img{width:58%;left:7%;top:26%}
   .spot .phones img+img{left:69%;top:37%}
   #work:not(.as-list):has([data-filter=selected][aria-current]) .grid{grid-template-columns:minmax(0,1fr)}

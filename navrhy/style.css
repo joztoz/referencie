@@ -75,6 +75,7 @@ sup{vertical-align:super;font-size:.57em;letter-spacing:0;font-weight:520}
 .phones{background:linear-gradient(135deg,#82c8fa,#377fe4 74%,#296cef)}
 .phones img,.single img,.watch img,.drive img:first-child{width:40%;border:1.05cqw solid #18191c;box-shadow:0 3cqw 6cqw #10213c42;border-radius:6cqw;top:14%;left:8%}
 .phones img+img{left:52%;top:28%}
+.art.phones.cafe{background:linear-gradient(#2b1a0f8c,#2b1a0f8c),url(../assets/cafe.webp) center/cover}
 .samsung,.snet{background:linear-gradient(135deg,#375492,#8899c3)}
 .units{background:linear-gradient(135deg,#e1e6e8,#b1bdc6)}
 .units img{width:56%;left:1%;top:3%;filter:drop-shadow(0 4cqw 3cqw #2b3c4b38)}

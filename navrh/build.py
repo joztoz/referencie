@@ -109,7 +109,7 @@ def page(lang: str) -> str:
         ("web", "live", "Schöndorf Hostel", t("Web s priamou rezerváciou, platbou a online check-inom", "Website with direct booking, payment and online check-in"), "Schöndorf Hostel", "2026", ("https://schoendorf.sk/", t("Otvoriť", "Open"))),
         ("web", "live", t("Web ClimaPilot", "ClimaPilot website"), t("Produktová stránka aplikácie v 10 jazykoch", "Product website in 10 languages"), t("Vlastný produkt", "In-house"), "2026", ("https://maddog.sk/climapilot/" + ("sk/" if sk else ""), t("Otvoriť", "Open"))),
         ("systems", "live", t("3D mapa a kiosk", "3D map and kiosk"), t("Interaktívna navigácia hostí po budove", "Interactive guest wayfinding inside the building"), "Schöndorf Hostel", "2026", (MAP, t("Otvoriť", "Open"))),
-        ("systems", "live", t("Systém kaviarne", "Café system"), t("Pokladňa Dotykačka, objednávky vopred, kredit, menu a prehľady", "Dotykačka POS, ordering ahead, credit, menu and reports"), "Schöndorf Café", "2026", ("https://schoendorf.sk/cafe-menu", t("Menu", "Menu"))),
+        ("systems", "live", t("Systém kaviarne", "Café system"), t("Pokladňa Dotykačka, objednávky vopred, kredit, menu a prehľady", "Dotykačka POS, ordering ahead, credit, menu and reports"), "Schöndorf Café", "2026", t("V prevádzke", "Live")),
         ("systems", "live", t("Karty do Apple a Google Wallet", "Apple & Google Wallet passes"), t("Vstup do budovy aj zľavy v kaviarni na jeden QR kód", "Building entry and café discounts with one QR code"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         ("systems", "live", t("AI agenti pre hostí", "Guest AI agents"), t("Nonstop odpovede cez 7 kanálov, kódy a dohľad nad systémom", "24/7 replies across 7 channels, access codes and monitoring"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         ("hardware", "dev", t("Prístupové terminály", "Access terminals"), t("Vlastné PCB, firmvér a 3D tlačené kryty s offline overením", "In-house PCB, firmware and 3D-printed enclosures with offline auth"), "Schöndorf Hostel", "2026", t("Nasadzujeme", "Rolling out")),
@@ -390,12 +390,14 @@ def page(lang: str) -> str:
         <!-- Café -->
         <article class="cafe-card reveal">
           <div class="cafe-photo">
-            <button class="zoom-btn" style="height:100%" data-zoom-src="{A}cafe.webp" data-zoom-cap="{escape(t("Schöndorf Café – interiér kaviarne prepojenej s pokladňou a QR systémom", "Schöndorf Café – interior connected to POS and QR ordering"))}">
-              <img src="{A}cafe.webp" alt="{t("Interiér kaviarne Schöndorf", "Schöndorf Café interior")}" loading="lazy">
-              {zoom_overlay("cafe", "")}
-            </button>
-            <div class="cafe-photo-bar">
-              <a class="btn btn-light" href="https://schoendorf.sk/cafe-menu" {ext}>{t("Pozrieť živé menu", "See live menu")} {SVG_ARROW_NE}</a>
+            <img src="{A}cafe.webp" alt="{t("Interiér kaviarne Schöndorf", "Schöndorf Café interior")}" loading="lazy">
+            <div class="cafe-phones">
+              <button class="phone-shot zoom-btn" data-zoom-src="{A}cafe-credit-{t("sk", "en")}.webp" data-zoom-cap="{escape(t("Schöndorf Café – kredit s platobným QR kódom, ukážkové údaje", "Schöndorf Café – credit with a payment QR code, sample data"))}">
+                <img src="{A}cafe-credit-{t("sk", "en")}.webp" alt="{t("Kredit v kaviarni v mobile", "Café credit on the phone")}" loading="lazy">{zoom_overlay("cafe-credit", "")}
+              </button>
+              <button class="phone-shot zoom-btn" data-zoom-src="{A}cafe-wallet-{t("sk", "en")}.webp" data-zoom-cap="{escape(t("Schöndorf Café – karta v Apple Wallet, ukážkové údaje", "Schöndorf Café – card in Apple Wallet, sample data"))}">
+                <img src="{A}cafe-wallet-{t("sk", "en")}.webp" alt="{t("Karta kaviarne v Apple Wallet", "Café card in Apple Wallet")}" loading="lazy">{zoom_overlay("cafe-wallet", "")}
+              </button>
             </div>
           </div>
           <div class="cafe-body">
@@ -547,7 +549,7 @@ def page(lang: str) -> str:
           </div>
           <div class="web-body">
             <div class="web-body-top"><h3>Schöndorf Hostel</h3><a class="card-link" href="https://schoendorf.sk/" {ext}>schoendorf.sk {SVG_ARROW_NE}</a></div>
-            <p>{t("Priama rezervácia bez provízií, platba, online check-in, blog aj menu kaviarne.", "Direct commission-free booking, payment, online check-in, blog and café menu.")}</p>
+            <p>{t("Priama rezervácia bez provízií, platba, online check-in, blog aj kaviareň.", "Direct commission-free booking, payment, online check-in, blog and café.")}</p>
           </div>
         </article>
 

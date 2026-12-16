@@ -65,7 +65,7 @@ def catalogue(lang):
         t('Raňajky, kredit a zľavy na jeden QR kód', 'Breakfast, credit and discounts with one QR code'), 'Schöndorf Café',
         t('Hosť si vyberie a zaplatí raňajky v mobile. Pri pulte ukáže QR kód a obsluha vidí objednávku v pokladni. Prepojili sme web, pokladňu Dotykačka a vlastnú stanicu so skenerom.',
           'Guests order and pay for breakfast on their phones. At the counter, a QR scan brings the order up on the till. We linked the website, the Dotykačka point of sale and a custom scanning station.'),
-        'photo', ('cafe',), links=((t('Pozrieť menu','See the menu'),'https://schoendorf.sk/cafe-menu'),),
+        'phones', ('cafe-credit-'+lang,'cafe-wallet-'+lang,'cafe'),
         notes=[
             (t('Platba pri pulte','At the counter'), t('Dotyková stanica priradí zákazníka k účtu a uplatní zľavu, nápoj zdarma alebo predplatený kredit. Kartu má zákazník v Apple Wallet alebo Google Wallet.', 'The touchscreen links customers to their bill and applies a discount, a free drink or prepaid credit. The card lives in Apple Wallet or Google Wallet.')),
             (t('Jeden zdroj pre každé menu', 'One menu editor'), t('Z jedného editora vzniká jedálny lístok na tlač, web aj kiosk. Systém porovná ceny s pokladňou.', 'The same editor produces the printed menu, website and kiosk versions and checks prices against the till.')),
@@ -107,7 +107,7 @@ def catalogue(lang):
         t('Členovia tímu označia, kedy môžu prísť do práce. Vedúci z ich dostupnosti poskladá rozpis v spoločnom kalendári.', 'Team members mark when they can work. Their manager builds the rota from that availability in a shared calendar.'),
         'browser', ('web-shiftnest',), year='2025–2026', links=(('shiftnest.eu','https://shiftnest.eu/'),),related='cafe')
     add('hostel','web',hostel,t('Od priamej rezervácie po online check-in','Direct bookings and online check-in'),hostel,
-        t('Hostia si na webe rezervujú pobyt, zaplatia a vybavia online check-in. Na rovnakom mieste nájdu blog aj ponuku kaviarne.', 'Guests book, pay and check in on the website. The same site hosts the blog and café menu.'),
+        t('Hostia si na webe rezervujú pobyt, zaplatia a vybavia online check-in. Na rovnakom mieste nájdu blog aj kaviareň.', 'Guests book, pay and check in on the website. The same site hosts the blog and the café.'),
         'browser', ('web-hostel',), links=(('schoendorf.sk','https://schoendorf.sk/'),),related='ghosthost')
     add('climapilot-web','web',t('Web ClimaPilot','ClimaPilot website'), t('Produktová stránka v desiatich jazykoch','A product website in ten languages'),own,
         t('Servisní technici si pred stiahnutím aplikácie môžu pozrieť pracovné postupy a obrazovky ClimaPilotu vo svojom jazyku.', 'Before downloading the app, technicians can explore ClimaPilot workflows and screens in their own language.'),
