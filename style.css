@@ -123,8 +123,9 @@ section{padding:clamp(76px,9.5vw,160px) var(--pad) 0}
 .two .ph{position:absolute;width:46%;left:0;top:13%}.two .ph+.ph{left:auto;right:0;top:6%}
 
 .cafe{background:#33251b;display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
-.cafe .ph0{position:relative;min-height:clamp(320px,38vw,600px)}
-.cafe .ph0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cafe .ph0{position:relative;min-height:clamp(440px,50vw,800px);overflow:hidden}
+.cafe .ph0 img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.cafe .ph{position:absolute;width:41%;max-width:310px;height:auto;right:52%;top:9.5%}.cafe .ph+.ph{right:auto;left:52%;top:5%}
 .cafe .l{padding:clamp(28px,4.4vw,72px);align-self:center}
 .cafe h2,.home h2{font-size:clamp(36px,4.6vw,76px)}
 .cafe p,.home p{margin-top:20px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:46ch;color:#ecdccb}
@@ -182,7 +183,7 @@ td.s a{color:var(--accent);font-weight:600;text-decoration:none}td.s a:hover{tex
 body{font-size:16.5px}
 .sec,.case .top{display:block}.sec p,.case .top>div+div{margin-top:16px}
 .cp,.trio,.three,.mini,.duo,.cafe,.home .l,.sol,#cafe .sol{grid-template-columns:1fr}.two{min-height:100vw}.panels{grid-template-columns:repeat(3,74%);overflow-x:auto;scroll-snap-type:x mandatory}.panels figure{scroll-snap-align:center}.webs .web{grid-column:1/-1!important}.frog .im{min-height:360px!important}.cp .l{padding-right:28px}
-.phones{height:112vw}.phones .ph{width:47%}.phones .ph:nth-child(1){left:6%;top:10%}.phones .ph:nth-child(2){left:49%;top:0}
+.cafe .ph0{min-height:104vw}.cafe .ph{width:43%;top:12%}.phones{height:112vw}.phones .ph{width:47%}.phones .ph:nth-child(1){left:6%;top:10%}.phones .ph:nth-child(2){left:49%;top:0}
 .gh .map{margin:0 14px;border-radius:18px 18px 0 0}
 .tile .im{min-height:270px}.lab .tile .im{min-height:340px}
 .hw{grid-template-columns:1fr 1fr}

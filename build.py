@@ -66,7 +66,7 @@ def page(lang):
         ("Schöndorf Hostel", t("Web s rezerváciou, platbou a online check-inom", "Website with booking, payment and online check-in"), "Schöndorf Hostel", "2026", ("https://schoendorf.sk/", t("Pozrieť", "View"))),
         (t("Web ClimaPilot", "ClimaPilot website"), t("Produktová stránka v 10 jazykoch", "Product page in 10 languages"), t("Vlastný produkt", "Own product"), "2026", ("https://maddog.sk/climapilot/" + ("sk/" if sk else ""), t("Pozrieť", "View"))),
         (t("3D mapa a kiosk", "3D map and kiosk"), t("Navigácia hostí po budove", "Guest wayfinding inside the building"), "Schöndorf Hostel", "2026", (MAP, t("Pozrieť", "View"))),
-        (t("Systém kaviarne", "Café system"), t("Pokladňa, objednávky vopred, kredit, menu a prehľady", "Till, ordering ahead, credit, menu and reports"), "Schöndorf Café", "2026", ("https://schoendorf.sk/cafe-menu", t("Pozrieť", "View"))),
+        (t("Systém kaviarne", "Café system"), t("Pokladňa, objednávky vopred, kredit, menu a prehľady", "Till, ordering ahead, credit, menu and reports"), "Schöndorf Café", "2026", t("V prevádzke", "Live")),
         (t("Karty do Apple a Google Wallet", "Apple and Google Wallet passes"), t("Vstup a zľavy jedným QR kódom", "Access and discounts with one QR code"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         (t("AI agenti", "AI agents"), t("Odpovede hosťom, prístupové kódy, dohľad nad systémom", "Guest replies, access codes, system monitoring"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
         (t("Prístupové terminály", "Access terminals"), t("Vlastná elektronika, firmvér a kryty", "In-house electronics, firmware and enclosures"), "Schöndorf Hostel", "2026", t("Nasadzujeme", "Rolling out")),
@@ -166,10 +166,10 @@ def page(lang):
 </section>
 
 <section id="cafe">
-<div class="case cafe"><div class="ph0"><img src="{A}cafe.webp" width="1024" height="683" alt="{t("Interiér kaviarne Schöndorf s barom", "Interior of the Schöndorf café with the bar")}" loading="lazy"></div>
+<div class="case cafe"><div class="ph0"><img src="{A}cafe.webp" width="1024" height="683" alt="{t("Interiér kaviarne Schöndorf s barom", "Interior of the Schöndorf café with the bar")}" loading="lazy">
+<img class="ph" src="{A}cafe-credit-{t("sk", "en")}.webp" width="780" height="1688" alt="{t("Kredit v kaviarni v mobile s platobným QR kódom, ukážkové údaje", "Café credit on the phone with a payment QR code, sample data")}" loading="lazy"><img class="ph" src="{A}cafe-wallet-{t("sk", "en")}.webp" width="780" height="1688" alt="{t("Karta kaviarne v Apple Wallet, ukážkové údaje", "Café card in Apple Wallet, sample data")}" loading="lazy"></div>
 <div class="l"><h2>{t("Kaviareň na jeden QR kód", "A café on one QR code")}</h2>
-<p>{t("Pre Schöndorf Café sme prepojili pokladňu Dotykačka, web, mobil zákazníka a stanicu pri pulte.", "For Schöndorf Café we connected the Dotykačka till, the website, the customer’s phone and a station at the counter.")}</p>
-<div class="acts"><a class="btn light" href="https://schoendorf.sk/cafe-menu" {new}>{t("Pozrieť menu", "See the menu")}</a></div></div></div>
+<p>{t("Pre Schöndorf Café sme prepojili pokladňu Dotykačka, web, mobil zákazníka a stanicu pri pulte.", "For Schöndorf Café we connected the Dotykačka till, the website, the customer’s phone and a station at the counter.")}</p></div></div>
 <ul class="sol">{sol(cafe)}</ul>
 </section>
 
@@ -199,7 +199,7 @@ def page(lang):
 <div class="sec"><h2>{t("Weby a webové aplikácie", "Websites and web apps")}</h2></div>
 <div class="webs">
 {web("acmont", "https://acmont.sk/", "ACmont", t("Web firmy, ktorá montuje a servisuje klimatizácie a tepelné čerpadlá.", "Website of a company that installs and services air conditioners and heat pumps."), "acmont.sk")}
-{web("hostel", "https://schoendorf.sk/", "Schöndorf Hostel", t("Priama rezervácia, platba, online check-in, blog aj menu kaviarne.", "Direct booking, payment, online check-in, blog and café menu."), "schoendorf.sk")}
+{web("hostel", "https://schoendorf.sk/", "Schöndorf Hostel", t("Priama rezervácia, platba, online check-in, blog aj kaviareň.", "Direct booking, payment, online check-in, blog and café."), "schoendorf.sk")}
 {web("shiftnest", "https://shiftnest.eu/", "ShiftNest", t("Plánovanie zmien. Tím označí, kedy môže, vedúci zostaví rozpis.", "Shift planning. The team marks when they can work, the manager builds the schedule."), "shiftnest.eu")}
 {web("taxdrive", TD, "TaxDrive Cloud", t("Webová časť aplikácie TaxDrive. Jazdy na mape, vozidlá, vodiči a export pre účtovníctvo.", "The web side of the TaxDrive app. Trips on a map, vehicles, drivers and exports for accounting."), t("Otvoriť web", "Open the website"))}
 {web("climapilot", "https://maddog.sk/climapilot/" + ("sk/" if sk else ""), "ClimaPilot", t("Produktová stránka aplikácie v 10 jazykoch.", "The app’s product page in 10 languages."), t("Otvoriť web", "Open the website"))}
