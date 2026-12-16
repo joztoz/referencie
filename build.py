@@ -27,41 +27,67 @@ def page(lang):
         return f'''<a class="web" href="{url}" {new}><div class="im"><img src="{A}web-{img}.webp" alt="" loading="lazy"></div><div class="tx"><h3>{name}</h3><p>{text}</p><span class="go">{go}</span></div></a>'''
 
     def shelf():
-        items = [("", "map3d-crop"), ("dev", "clima-02-detail"), ("", "web-acmont"), ("", "foldguess"), ("", "web-hostel"),
+        items = [("", "map3d-crop"), ("dev", "clima-02-detail"), ("", "web-acmont"), ("", "foldguess"), ("", "panel-pv"), ("", "web-hostel"),
                  ("obj", "hw2"), ("", "mathrace"), ("", "web-taxdrive"), ("dev ac", "ac-home"), ("", "foldfail"), ("obj", "hw1")]
         return "".join(f'<li class="{c}"><img src="{A}{i}.webp" alt=""></li>' for c, i in items)
 
+    def sol(items):
+        return "".join(f'<li><h3>{n}</h3><p>{d}</p></li>' for n, d in items)
+
+    cafe = [
+        (t("Objednávka vopred", "Ordering ahead"), t("Hosť si raňajky vyberie a zaplatí v mobile. Pri pulte ukáže QR kód a objednávka je v pokladni.", "Guests pick and pay for breakfast on their phone. They show a QR code at the counter and the order is in the till.")),
+        (t("Stanica pri pulte", "Counter station"), t("Dotykový displej so skenerom. Priradí zákazníka k účtu a uplatní zľavu, nápoj zdarma alebo kredit.", "A touchscreen with a scanner. It links the customer to the bill and applies a discount, free drink or credit.")),
+        (t("Kredit v telefóne", "Credit on the phone"), t("Zákazník platí predplateným kreditom. Kartu má v Apple alebo Google Wallet.", "Customers pay with prepaid credit. The card lives in Apple or Google Wallet.")),
+        (t("Jedno menu všade", "One menu everywhere"), t("Vlastný editor pripraví menu na tlač, web aj kiosk a stráži, či ceny sedia s pokladňou.", "Our editor prepares the menu for print, web and kiosk, and checks prices against the till.")),
+        (t("Káva v číslach", "Coffee in numbers"), t("Údaje z mlynčekov a kávovaru sa porovnávajú s predajom a kvalitou extrakcie.", "Grinder and espresso machine data is compared with sales and shot quality.")),
+        (t("Prehľady pre majiteľa", "Reports for the owner"), t("Predaj, kredity, bonusy a dochádzka na jednom mieste.", "Sales, credit, bonuses and attendance in one place.")),
+    ]
+    home = [
+        (t("Nabíjanie elektromobilov", "EV charging"), t("Viac áut naraz a čo najviac zo slnka. Systém stráži hlavný istič a využíva nízku tarifu.", "Several cars at once, using as much solar as possible. The system protects the main breaker and uses the low tariff.")),
+        (t("Vírivka MSpa", "MSpa hot tub"), t("Vlastný modul a úplná integrácia. Ohrev, filter, bubliny a UV z mobilu, ohrev aj z prebytkov solárov.", "Our own module and full integration. Heating, filter, bubbles and UV from the phone, heated with surplus solar.")),
+        (t("Kúrenie v byte", "Apartment heating"), t("Podľa teploty v izbách vyberá medzi radiátorom a úspornejšou klimatizáciou.", "Chooses between the radiator and the cheaper air conditioner based on room temperatures.")),
+        (t("Kúrenie v hosteli", "Hostel heating"), t("Nástenné panely NSPanel v izbách ovládajú svetlo, kúrenie aj klimatizáciu.", "NSPanel wall panels in the rooms control lights, heating and air conditioning.")),
+        (t("Elektrický bojler", "Electric water heater"), t("Teplota, režim a ohrev v nízkej tarife v jednom prehľade.", "Temperature, mode and low-tariff heating in one view.")),
+        (t("Brána", "Gate"), t("Otvorenie z mobilu aj z panelu. Snímač ukáže, či je naozaj zatvorená.", "Opens from the phone or a panel. A sensor shows whether it is really closed.")),
+        (t("Polievanie záhrady", "Garden watering"), t("Návrh aj zapojenie. Ranný a večerný program, pauza pri daždi, poistka proti zabudnutiu a spotreba vody.", "Design and installation. Morning and evening programmes, a rain pause, a safety cut-off and water usage.")),
+        (t("Voda a zaplavenie", "Water and leaks"), t("Snímače zaplavenia a hlavný uzáver vody, aj pre dom na diaľku.", "Leak sensors and the main water valve, also for a house far away.")),
+    ]
+
     rows = [
-        ("GhostHost", t("Systém na prevádzku hostela bez recepcie", "System for running a hostel with no reception"), "2019–", (GH, t("Pozrieť", "View"))),
-        ("ClimaPilot", t("iPhone a iPad, servis chladenia a tepelných čerpadiel", "iPhone and iPad, HVAC and heat pump service"), "2026", (AS + "6846401039", "App Store")),
-        ("FoldGuess", t("iPhone, párty hra", "iPhone, party game"), "2026", (AS + "6832191535", "App Store")),
-        ("FoldFail", t("iPhone, zábava", "iPhone, entertainment"), "2026", (AS + "6831820307", "App Store")),
-        ("Math Race Kids", t("iPhone, iPad a Apple Watch, vzdelávanie", "iPhone, iPad and Apple Watch, education"), "2026", (AS + "6757974592", "App Store")),
-        ("TaxDrive", t("iPhone a CarPlay, kniha jázd", "iPhone and CarPlay, mileage log"), "2025", (AS + "6756425455", "App Store")),
-        ("TaxDrive Cloud", t("Kniha jázd v prehliadači, mapy trás, export do PDF a CSV", "Mileage log in the browser, route maps, PDF and CSV export"), "2025", (TD, t("Pozrieť", "View"))),
-        ("ShiftNest", t("Webová aplikácia na plánovanie zmien", "Web app for staff shift planning"), "2025–2026", ("https://shiftnest.eu/", t("Pozrieť", "View"))),
-        ("ACmont.sk", t("Web montážnej firmy, klimatizácie a tepelné čerpadlá", "Website of an air-conditioning and heat pump installer"), "2026", ("https://acmont.sk/", t("Pozrieť", "View"))),
-        ("Schöndorf Hostel", t("Web s rezerváciou, platbou a online check-inom", "Website with booking, payment and online check-in"), "2026", ("https://schoendorf.sk/", t("Pozrieť", "View"))),
-        (t("Web ClimaPilot", "ClimaPilot website"), t("Produktová stránka v 10 jazykoch", "Product page in 10 languages"), "2026", ("https://maddog.sk/climapilot/" + ("sk/" if sk else ""), t("Pozrieť", "View"))),
-        (t("3D mapa a kiosk", "3D map and kiosk"), t("Navigácia hostí po budove", "Guest wayfinding inside the building"), "2026", (MAP, t("Pozrieť", "View"))),
-        (t("Menu a predobjednávky kaviarne", "Café menu and pre-orders"), t("Online menu, objednávka vopred, QR pri pulte", "Online menu, ordering ahead, QR at the counter"), "2026", ("https://schoendorf.sk/cafe-menu", t("Pozrieť", "View"))),
-        (t("Karty do Apple a Google Wallet", "Apple and Google Wallet passes"), t("Vstup a zľavy jedným QR kódom", "Access and discounts with one QR code"), "2026", t("V prevádzke", "Live")),
-        (t("AI agenti", "AI agents"), t("Odpovede hosťom, prístupové kódy, dohľad nad systémom", "Guest replies, access codes, system monitoring"), "2026", t("V prevádzke", "Live")),
-        (t("Prístupové terminály", "Access terminals"), t("Vlastná elektronika, firmvér a kryty", "In-house electronics, firmware and enclosures"), "2026", t("Nasadzujeme", "Rolling out")),
-        (t("Ovládanie klimatizácií Samsung", "Samsung air-conditioning control"), t("Vlastný modul a portál pre mobil aj počítač", "Our own module and a portal for phone and desktop"), "2026", t("V prevádzke", "Live")),
-        (t("Bezdrôtový S-NET", "Wireless S-NET"), t("Servisná diagnostika Samsung cez Wi-Fi", "Samsung service diagnostics over Wi-Fi"), "2026", t("Funkčné", "Working")),
-        (t("Monitoring solárnej elektrárne", "Solar plant monitoring"), t("ESP32, ostrovný systém, rozvrh a prehľad v prehliadači", "ESP32, off-grid system, schedule and overview in the browser"), "2026", t("V prevádzke", "Live")),
-        (t("Sčítanie žiab", "Frog count"), t("Mobilný web pre dobrovoľníkov v teréne", "Mobile web app for volunteers in the field"), "2026", t("Hotové", "Done")),
-        (t("Inteligentná budova", "Smart building"), t("Kúrenie, klimatizácia, brány, Home Assistant", "Heating, cooling, gates, Home Assistant"), "2022–", t("V prevádzke", "Live")),
-        (t("Sieť UniFi", "UniFi network"), t("Wi-Fi pre hostí a zariadenia, dve nezávislé linky", "Wi-Fi for guests and devices, two independent uplinks"), "2026", t("V prevádzke", "Live")),
-        ("Dispatcher", t("iPhone, Apple Watch a CarPlay, plánovanie hlasom", "iPhone, Apple Watch and CarPlay, planning by voice"), "2026", t("Vo vývoji", "In development")),
-        ("Winko", t("AI pomocník pre Mac", "AI helper for Mac"), "2026", t("Vo vývoji", "In development")),
-        (t("Rezervačná platforma", "Booking platform"), t("Kalendár, platby, faktúry, poukazy", "Calendar, payments, invoices, vouchers"), "2026", t("Vo vývoji", "In development")),
+        ("GhostHost", t("Systém na prevádzku hostela bez recepcie", "System for running a hostel with no reception"), "Schöndorf Hostel", "2019–", (GH, t("Pozrieť", "View"))),
+        ("ClimaPilot", t("iPhone a iPad, servis chladenia a tepelných čerpadiel", "iPhone and iPad, HVAC and heat pump service"), t("Vlastný produkt", "Own product"), "2026", (AS + "6846401039", "App Store")),
+        ("FoldGuess", t("iPhone, párty hra", "iPhone, party game"), t("Vlastný produkt", "Own product"), "2026", (AS + "6832191535", "App Store")),
+        ("FoldFail", t("iPhone, zábava", "iPhone, entertainment"), t("Vlastný produkt", "Own product"), "2026", (AS + "6831820307", "App Store")),
+        ("Math Race Kids", t("iPhone, iPad a Apple Watch, vzdelávanie", "iPhone, iPad and Apple Watch, education"), t("Vlastný produkt", "Own product"), "2026", (AS + "6757974592", "App Store")),
+        ("TaxDrive", t("iPhone a CarPlay, kniha jázd", "iPhone and CarPlay, mileage log"), t("Vlastný produkt", "Own product"), "2025", (AS + "6756425455", "App Store")),
+        ("TaxDrive Cloud", t("Kniha jázd v prehliadači, mapy trás, export do PDF a CSV", "Mileage log in the browser, route maps, PDF and CSV export"), t("Vlastný produkt", "Own product"), "2025", (TD, t("Pozrieť", "View"))),
+        ("ShiftNest", t("Webová aplikácia na plánovanie zmien", "Web app for staff shift planning"), t("Vlastný produkt", "Own product"), "2025–2026", ("https://shiftnest.eu/", t("Pozrieť", "View"))),
+        ("ACmont.sk", t("Web montážnej firmy, klimatizácie a tepelné čerpadlá", "Website of an air-conditioning and heat pump installer"), "ACmont", "2026", ("https://acmont.sk/", t("Pozrieť", "View"))),
+        ("Schöndorf Hostel", t("Web s rezerváciou, platbou a online check-inom", "Website with booking, payment and online check-in"), "Schöndorf Hostel", "2026", ("https://schoendorf.sk/", t("Pozrieť", "View"))),
+        (t("Web ClimaPilot", "ClimaPilot website"), t("Produktová stránka v 10 jazykoch", "Product page in 10 languages"), t("Vlastný produkt", "Own product"), "2026", ("https://maddog.sk/climapilot/" + ("sk/" if sk else ""), t("Pozrieť", "View"))),
+        (t("3D mapa a kiosk", "3D map and kiosk"), t("Navigácia hostí po budove", "Guest wayfinding inside the building"), "Schöndorf Hostel", "2026", (MAP, t("Pozrieť", "View"))),
+        (t("Systém kaviarne", "Café system"), t("Pokladňa, objednávky vopred, kredit, menu a prehľady", "Till, ordering ahead, credit, menu and reports"), "Schöndorf Café", "2026", ("https://schoendorf.sk/cafe-menu", t("Pozrieť", "View"))),
+        (t("Karty do Apple a Google Wallet", "Apple and Google Wallet passes"), t("Vstup a zľavy jedným QR kódom", "Access and discounts with one QR code"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
+        (t("AI agenti", "AI agents"), t("Odpovede hosťom, prístupové kódy, dohľad nad systémom", "Guest replies, access codes, system monitoring"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
+        (t("Prístupové terminály", "Access terminals"), t("Vlastná elektronika, firmvér a kryty", "In-house electronics, firmware and enclosures"), "Schöndorf Hostel", "2026", t("Nasadzujeme", "Rolling out")),
+        (t("Ovládanie klimatizácií Samsung", "Samsung air-conditioning control"), t("Vlastný modul a portál pre mobil aj počítač", "Our own module and a portal for phone and desktop"), t("Domácnosti", "Homes"), "2026", t("V prevádzke", "Live")),
+        (t("Bezdrôtový S-NET", "Wireless S-NET"), t("Servisná diagnostika Samsung cez Wi-Fi", "Samsung service diagnostics over Wi-Fi"), t("Servisní technici", "Service technicians"), "2026", t("Funkčné", "Working")),
+        (t("Solárna elektráreň Krasňany", "Krasňany solar plant"), t("Riadenie a záznam ostrovného systému", "Control and logging for an off-grid system"), t("Horáreň Krasňany", "Krasňany forester’s lodge"), "2026", t("V prevádzke", "Live")),
+        (t("Sčítanie žiab", "Frog count"), t("Mobilný web pre dobrovoľníkov v teréne", "Mobile web app for volunteers in the field"), t("Ochrana prírody", "Nature conservation"), "2026", t("Hotové", "Done")),
+        (t("Inteligentná budova", "Smart building"), t("Panely v izbách, kúrenie, klimatizácia, brány", "Room panels, heating, cooling, gates"), "Schöndorf Hostel", "2022–", t("V prevádzke", "Live")),
+        (t("Dom so solárom", "Solar-powered house"), t("Nabíjanie áut, vírivka, bojler, brána, dotykový panel", "Car charging, hot tub, water heater, gate, touch panel"), t("Rodinný dom", "Family house"), "2026", t("V prevádzke", "Live")),
+        (t("Úsporné kúrenie", "Efficient heating"), t("Automatický výber medzi radiátorom a klimatizáciou", "Automatic choice between radiator and air conditioner"), t("Byt", "Apartment"), "2026", t("V prevádzke", "Live")),
+        (t("Polievanie záhrady", "Garden watering"), t("Automatika podľa času a počasia", "Automation by time and weather"), t("Rodinný dom", "Family house"), "2026", t("V prevádzke", "Live")),
+        (t("Teplotný monitor", "Temperature monitor"), t("Až 20 nezávislých sond, grafy, záznam a upozornenia", "Up to 20 independent probes, charts, logging and alerts"), t("Prevádzky", "Venues"), "2026", t("Funkčné", "Working")),
+        (t("Sieť UniFi", "UniFi network"), t("Wi-Fi pre hostí a zariadenia, dve nezávislé linky", "Wi-Fi for guests and devices, two independent uplinks"), "Schöndorf Hostel", "2026", t("V prevádzke", "Live")),
+        ("Dispatcher", t("iPhone, Apple Watch a CarPlay, plánovanie hlasom", "iPhone, Apple Watch and CarPlay, planning by voice"), t("Vlastný produkt", "Own product"), "2026", t("Vo vývoji", "In development")),
+        ("Winko", t("AI pomocník pre Mac", "AI helper for Mac"), t("Vlastný produkt", "Own product"), "2026", t("Vo vývoji", "In development")),
+        (t("Rezervačná platforma", "Booking platform"), t("Kalendár, platby, faktúry, poukazy", "Calendar, payments, invoices, vouchers"), t("Súkromný klient", "Private client"), "2026", t("Vo vývoji", "In development")),
     ]
     tr = "".join(
-        f'<tr><th scope="row">{n}</th><td>{d}</td><td class="y">{y}</td><td class="s">'
+        f'<tr><th scope="row">{n}</th><td>{d}</td><td class="w">{w}</td><td class="y">{y}</td><td class="s">'
         + (f'<a href="{s[0]}" {new} aria-label="{n}: {s[1]}">{s[1]}</a>' if isinstance(s, tuple) else s) + "</td></tr>\n"
-        for n, d, y, s in rows)
+        for n, d, w, y, s in rows)
 
     minis = [
         (t("Ping pong počítadlo", "Ping pong counter"), "2023", t("Jeden iPhone ovláda skóre, druhé zariadenie ho ukazuje ako tabuľa.", "One iPhone keeps the score, a second device shows it as a scoreboard.")),
@@ -73,8 +99,8 @@ def page(lang):
         (t("Klimatizácia z iPhonu", "Air conditioner from iPhone"), "2018", t("Prvý pokus o ovládanie klimatizácie, ešte cez infračervený signál.", "Our first try at controlling an air conditioner, over infrared.")),
         (t("Počasie s mapou", "Weather with a map"), "2022", t("Predpoveď pre vybrané miesto, vyhľadávanie a mapa.", "Forecast for a chosen place, with search and a map.")),
         (t("Rozpoznávanie tvárí", "Face recognition"), "2023", t("Python a snímky z bezpečnostnej kamery.", "Python and snapshots from a security camera.")),
-        (t("eBUS adaptér", "eBUS adapter"), "2026", t("Modul ESP32 pripojený na zbernicu plynového kotla.", "An ESP32 module connected to a gas boiler’s bus.")),
-        (t("Teplotný monitor", "Temperature monitor"), "2026", t("Sedem sond, displej, priebeh na webe a upozornenia.", "Seven probes, a display, live charts on the web and alerts.")),
+        (t("eBUS adaptér", "eBUS adapter"), "2026", t("Modul ESP32 pripojený na zbernicu kotla, číta stav a nastavuje teplotu.", "An ESP32 module on the boiler’s bus that reads its status and sets the temperature.")),
+        (t("Kamery na monitore", "Cameras on a monitor"), "2026", t("Raspberry Pi ukáže po zapnutí obraz z viacerých kamier naraz.", "A Raspberry Pi that shows several cameras at once as soon as it is switched on.")),
         (t("Videá zo scenára", "Videos from a script"), "2026", t("Z textu vznikne komentár, animácie, titulky a hotové video.", "Turns text into narration, animation, subtitles and a finished video.")),
     ]
     mini = "".join(f'<li><h3>{n}</h3><span>{y}</span><p>{d}</p></li>' for n, y, d in minis)
@@ -82,8 +108,8 @@ def page(lang):
     cal = "bh.b..h" ".bb.h.b" "h..bb.." "b.h..bb" ".bb.b.h"
     cells = "".join(f'<i{" class=" + c if c in "bh" else ""}></i>' for c in cal)
     title = t("appFun – referencie: aplikácie, weby a systémy", "appFun – selected work: apps, websites and systems")
-    desc = t("Mobilné aplikácie, weby, hardvér a automatizácia, ktoré sme navrhli a postavili. GhostHost, ClimaPilot, FoldGuess, Math Race Kids, TaxDrive a ďalšie.",
-             "Mobile apps, websites, hardware and automation we designed and built. GhostHost, ClimaPilot, FoldGuess, Math Race Kids, TaxDrive and more.")
+    desc = t("Aplikácie, weby, inteligentné budovy a elektronika na mieru pre firmy, prevádzky a domácnosti. Ukážky projektov, ktoré sú v prevádzke.",
+             "Apps, websites, smart buildings and custom electronics for companies, venues and homes. A selection of projects in daily use.")
 
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -110,13 +136,13 @@ def page(lang):
 <a class="skip" href="#main">{t("Preskočiť na obsah", "Skip to content")}</a>
 <header>
 <a class="logo" href="#main">appFun</a>
-<nav aria-label="{t("Sekcie", "Sections")}"><a href="#ghosthost">GhostHost</a><a href="#apps">{t("Aplikácie", "Apps")}</a><a href="#web">{t("Weby", "Websites")}</a><a href="#hardware">{t("Hardvér", "Hardware")}</a><a href="#all">{t("Prehľad", "Overview")}</a></nav>
+<nav aria-label="{t("Sekcie", "Sections")}"><a href="#ghosthost">GhostHost</a><a href="#cafe">{t("Kaviareň", "Café")}</a><a href="#home">{t("Inteligentné domy", "Smart homes")}</a><a href="#apps">{t("Aplikácie", "Apps")}</a><a href="#web">{t("Weby", "Websites")}</a><a href="#hardware">{t("Hardvér", "Hardware")}</a><a href="#all">{t("Prehľad", "Overview")}</a></nav>
 <div class="lang">{'<span aria-current="true">SK</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>' if sk else '<a href="../" hreflang="sk" lang="sk" aria-label="Slovensky">SK</a><span aria-current="true">EN</span>'}</div>
 </header>
 <main id="main">
 <div class="hero"><div class="in">
 <h1>{t("Aplikácie, weby a systémy v&nbsp;ostrej prevádzke.", "Apps, websites and systems in daily use.")}</h1>
-<p class="lead">{t("Navrhujeme ich, programujeme a sami prevádzkujeme. Od hry v App Store po hostel, ktorý funguje bez recepcie.", "We design them, build them and run them ourselves. From a game in the App Store to a hostel that works without a reception desk.")}</p>
+<p class="lead">{t("Navrhujeme ich a staviame na mieru pre firmy, prevádzky aj domácnosti. Od webu cez vlastnú elektroniku po hostel, ktorý funguje bez recepcie.", "We design and build them to order for companies, venues and homes. From a website to custom electronics to a hostel that works without a reception desk.")}</p>
 </div>
 <div class="shelf" aria-hidden="true"><div class="track"><ul>{shelf()}</ul><ul>{shelf()}</ul></div></div>
 </div>
@@ -124,12 +150,12 @@ def page(lang):
 <div><dt>{t("aplikácií v App Store", "apps in the App Store")}</dt><dd>5</dd></div>
 <div><dt>{t("rezervácií ročne cez GhostHost", "reservations a year through GhostHost")}</dt><dd>{t("4 000+", "4,000+")}</dd></div>
 <div><dt>{t("jazykov pre hostí", "languages for guests")}</dt><dd>16</dd></div>
-<div><dt>{t("odvtedy hostel funguje bez recepcie", "our hostel has run without a reception desk since")}</dt><dd>2019</dd></div>
+<div><dt>{t("odvtedy hostel funguje bez recepcie", "the hostel has run without a reception desk since")}</dt><dd>2019</dd></div>
 </dl>
 
 <section id="ghosthost">
 <div class="case gh"><div class="top"><div><h2>GhostHost</h2></div><div>
-<p>{t("Systém, ktorý riadi Schöndorf Hostel v Bratislave. Rezervácia, check-in v mobile, jeden kód na bránu, izbu aj skrinku, platby a upratovanie.", "The system that runs Schöndorf Hostel in Bratislava. Booking, check-in on the phone, one code for the gate, room and locker, payments and cleaning.")}</p>
+<p>{t("Systém na mieru pre Schöndorf Hostel v Bratislave. Rezervácia, check-in v mobile, jeden kód na bránu, izbu aj skrinku, platby a upratovanie.", "A custom system for Schöndorf Hostel in Bratislava. Booking, check-in on the phone, one code for the gate, room and locker, payments and cleaning.")}</p>
 <div class="acts"><a class="btn light" href="{GH}" {new}>{t("Ako to funguje", "How it works")}</a><a class="btn line" href="{MAP}" {new}>{t("Otvoriť 3D mapu", "Open the 3D map")}</a></div></div></div>
 <div class="map"><picture><source media="(max-width:760px)" srcset="{A}map3d-crop.webp"><img src="{A}map3d.webp" width="2200" height="1375" alt="{t("Interaktívna 3D mapa hostela s budovami, dvorom a kaviarňou", "Interactive 3D map of the hostel with its buildings, courtyard and café")}"></picture></div></div>
 <div class="trio">
@@ -137,6 +163,21 @@ def page(lang):
 <div class="tile ai"><div class="tx"><h3>{t("AI agenti odpovedajú hosťom", "AI agents answer guests")}</h3><p>{t("Nonstop a na siedmich kanáloch.", "Around the clock, on seven channels.")}</p></div><div class="big"><b>82&nbsp;%</b><span>{t("správ odchádza bez zásahu človeka. Polovica odpovedí na chate príde do 20 sekúnd. Merané 23. 8. – 11. 11. 2026.", "of messages go out without a human. The median reply on chat takes 20 seconds. Measured 23 Aug – 11 Nov 2026.")}</span></div></div>
 <div class="tile"><div class="tx"><h3>{t("Kiosk pre hostí", "Guest kiosk")}</h3><p>{t("Dotyková obrazovka s informáciami a cestou k posteli.", "A touchscreen with information and the way to your bed.")}</p></div><div class="im"><img class="scr" src="{A}kiosk.webp" alt="{t("Úvodná obrazovka kiosku", "Kiosk home screen")}" loading="lazy"></div></div>
 </div>
+</section>
+
+<section id="cafe">
+<div class="case cafe"><div class="ph0"><img src="{A}cafe.webp" width="1024" height="683" alt="{t("Interiér kaviarne Schöndorf s barom", "Interior of the Schöndorf café with the bar")}" loading="lazy"></div>
+<div class="l"><h2>{t("Kaviareň na jeden QR kód", "A café on one QR code")}</h2>
+<p>{t("Pre Schöndorf Café sme prepojili pokladňu Dotykačka, web, mobil zákazníka a stanicu pri pulte.", "For Schöndorf Café we connected the Dotykačka till, the website, the customer’s phone and a station at the counter.")}</p>
+<div class="acts"><a class="btn light" href="https://schoendorf.sk/cafe-menu" {new}>{t("Pozrieť menu", "See the menu")}</a></div></div></div>
+<ul class="sol">{sol(cafe)}</ul>
+</section>
+
+<section id="home">
+<div class="case home"><div class="l"><h2>{t("Inteligentné domy a budovy", "Smart homes and buildings")}</h2>
+<p>{t("Home Assistant s vlastnými dotykovými panelmi. Kúrenie, solár, nabíjanie áut, vírivka aj brána na jednej obrazovke a automatika, ktorá sa rozhoduje sama.", "Home Assistant with custom touch panels. Heating, solar, car charging, hot tub and gate on one screen, with automations that decide on their own.")}</p></div>
+<div class="panels"><figure><img src="{A}panel-home.webp" width="480" height="480" loading="lazy" alt="{t("Úvodná obrazovka panelu s vírivkou, nabíjaním a solárom", "Panel home screen with hot tub, charging and solar")}"></figure><figure><img src="{A}panel-pv.webp" width="480" height="480" loading="lazy" alt="{t("Výroba solárnej elektrárne počas dňa", "Solar production during the day")}"></figure><figure><img src="{A}panel-spa.webp" width="480" height="480" loading="lazy" alt="{t("Ovládanie vírivky", "Hot tub controls")}"></figure></div></div>
+<ul class="sol">{sol(home)}</ul>
 </section>
 
 <section id="apps">
@@ -167,17 +208,22 @@ def page(lang):
 </section>
 
 <section id="hardware">
-<div class="sec"><h2>{t("Hardvér a automatizácia", "Hardware and automation")}</h2></div>
+<div class="sec"><h2>{t("Elektronika na mieru", "Custom electronics")}</h2></div>
 <div class="case cp sam"><div class="l"><h2>{t("Klimatizácie Samsung v mobile", "Samsung air conditioning on your phone")}</h2>
 <p>{t("Vlastný modul v jednotke a vlastný portál namiesto SmartThings. Teplota, režimy, WindFree, automatizácie aj spotreba, v mobile aj na počítači, odkiaľkoľvek.", "Our own module in the unit and our own portal instead of SmartThings. Temperature, modes, WindFree, automations and power use, on phone and desktop, from anywhere.")}</p></div>
 <div class="phones"><img class="ph" src="{A}ac-home.webp" alt="{t("Ovládanie teploty a režimu klimatizácie", "Temperature and mode control")}" loading="lazy" width="620" height="1342"><img class="ph" src="{A}ac-auto.webp" alt="{t("Automatizácie podľa času a teploty", "Automations by time and temperature")}" loading="lazy" width="620" height="1342"></div></div>
-<div class="snet"><div><h3>{t("Bezdrôtový S-NET", "Wireless S-NET")}</h3><p>{t("Servisný program Samsung S-NET Pro sa pripojí k jednotke cez Wi-Fi. Technik nemusí ťahať kábel ani sedieť pri nej.", "Samsung’s S-NET Pro service software connects to the unit over Wi-Fi. No cable to run and no need to sit next to it.")}</p></div>
-<ol><li><b>S-NET Pro</b><span>{t("notebook technika", "technician’s laptop")}</span></li><li><b>Wi-Fi</b><span>{t("náš modul ESP32", "our ESP32 module")}</span></li><li><b>F1/F2</b><span>{t("zbernica klimatizácie", "air-conditioning bus")}</span></li></ol></div>
+<div class="snet"><div class="l"><h3>{t("Bezdrôtový S-NET a záznamník v jednom", "Wireless S-NET and a logger in one")}</h3><p>{t("Servisný program S-NET Pro sa k jednotke pripojí cez Wi-Fi, bez kábla. Je však len pre Windows.", "The S-NET Pro service software connects to the unit over Wi-Fi, with no cable. But it only runs on Windows.")}</p><p>{t("Náš modul preto funguje aj sám. Zaznamenáva väčšinu udalostí zo zbernice a technik vidí teploty, kompresor, ventily aj chyby priamo v mobile.", "So our module also works on its own. It logs most events on the bus, and the technician sees temperatures, compressor, valves and faults right on the phone.")}</p>
+<ol><li><b>S-NET Pro</b><span>{t("alebo mobil", "or a phone")}</span></li><li><b>Wi-Fi</b><span>{t("náš modul ESP32", "our ESP32 module")}</span></li><li><b>F1/F2</b><span>{t("zbernica klimatizácie", "air-conditioning bus")}</span></li></ol></div>
+<div class="two"><img class="ph" src="{A}snet-values.webp" width="620" height="1342" loading="lazy" alt="{t("Namerané hodnoty z klimatizácie v mobile", "Live air-conditioning readings on a phone")}"><img class="ph" src="{A}snet-log.webp" width="620" height="1342" loading="lazy" alt="{t("Záznam správ zo zbernice v mobile", "Bus message log on a phone")}"></div></div>
+<div class="duo">
+<div class="tile sun"><div class="tx"><h3>{t("Solárna elektráreň Krasňany", "Krasňany solar plant")}</h3><p>{t("Riadiaca jednotka pre ostrovný systém pri horárni. Stráži batériu, spína menič podľa rozvrhu a všetko zaznamenáva.", "A control unit for an off-grid system at a forester’s lodge. It guards the battery, runs the inverter on a schedule and logs everything.")}</p></div><div class="im"><img class="cover" src="{A}solar.webp" alt="{t("Displej riadiacej jednotky so stavom batérie a meniča", "Control unit display showing battery and inverter status")}" loading="lazy"></div></div>
+<div class="tile prb"><div class="tx"><h3>{t("Až 20 teplotných sond naraz", "Up to 20 temperature probes at once")}</h3><p>{t("Nezávislé sondy, grafy naživo, záznam celého priebehu a upozornenia do mobilu.", "Independent probes, live charts, a full log and alerts to your phone.")}</p></div><div class="im"><img src="{A}probes.webp" alt="{t("Teploty dvadsiatich sond a graf priebehu", "Readings from twenty probes and a chart")}" loading="lazy"></div></div>
+</div>
 <div class="hw">{"".join(f'<img src="{A}hw{i}.webp" width="700" height="800" loading="lazy" alt="{a}">' for i, a in ((1, t("Vizualizácia krytu terminálu na bránu", "Render of the gate terminal enclosure")), (2, t("Vizualizácia krytu terminálu na skrinky", "Render of the locker terminal enclosure")), (3, t("Vizualizácia krytu QR čítačky", "Render of the QR reader enclosure")), (4, t("Vizualizácia krytu menšieho terminálu", "Render of the compact terminal enclosure"))))}</div>
 <div class="three">
-<div><h3>{t("Prístupové terminály", "Access terminals")}</h3><p>{t("Kód, karta alebo QR. Elektronika, firmvér aj 3D tlačené kryty sú naše a fungujú aj bez internetu.", "Code, card or QR. The electronics, firmware and 3D-printed enclosures are ours, and they work without internet.")}</p></div>
-<div><h3>{t("Daikin a kúrenie", "Daikin and heating")}</h3><p>{t("Moduly ESP32 pripájajú k diaľkovému ovládaniu aj klimatizácie Daikin a plynový kotol.", "ESP32 modules also bring Daikin air conditioners and a gas boiler under remote control.")}</p></div>
-<div><h3>{t("Budova a sieť", "Building and network")}</h3><p>{t("Home Assistant, izbové panely, brány a Wi-Fi sieť UniFi s dvomi nezávislými linkami.", "Home Assistant, room panels, gates and a UniFi Wi-Fi network with two independent uplinks.")}</p></div>
+<div><h3>{t("Prístupové terminály", "Access terminals")}</h3><p>{t("Kód, karta alebo QR. Navrhli sme elektroniku, firmvér aj 3D tlačené kryty. Fungujú aj bez internetu.", "Code, card or QR. We designed the electronics, firmware and 3D-printed enclosures. They work without internet.")}</p></div>
+<div><h3>{t("Daikin a kúrenie", "Daikin and heating")}</h3><p>{t("Moduly ESP32 pripájajú k diaľkovému ovládaniu aj klimatizácie Daikin a kotol.", "ESP32 modules also bring Daikin air conditioners and a boiler under remote control.")}</p></div>
+<div><h3>{t("Sieť budovy", "Building network")}</h3><p>{t("Wi-Fi sieť UniFi pre hostí aj zariadenia, s dvomi nezávislými linkami na internet.", "A UniFi Wi-Fi network for guests and devices, with two independent internet uplinks.")}</p></div>
 </div>
 </section>
 
@@ -192,7 +238,7 @@ def page(lang):
 
 <section id="all">
 <div class="sec"><h2>{t("Prehľad projektov", "Project overview")}</h2></div>
-<table><thead><tr><th scope="col">{t("Projekt", "Project")}</th><th scope="col">{t("Čo to je", "What it is")}</th><th scope="col">{t("Rok", "Year")}</th><th scope="col" style="text-align:right;padding-right:0">{t("Stav", "Status")}</th></tr></thead><tbody>
+<table><thead><tr><th scope="col">{t("Projekt", "Project")}</th><th scope="col">{t("Čo to je", "What it is")}</th><th scope="col">{t("Pre koho", "Client")}</th><th scope="col">{t("Rok", "Year")}</th><th scope="col" style="text-align:right;padding-right:0">{t("Stav", "Status")}</th></tr></thead><tbody>
 {tr}</tbody></table>
 </section>
 
