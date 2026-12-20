@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 BASE = "https://joztoz.github.io/referencie/"
 AS = "https://apps.apple.com/app/id"
 GH = "https://schoendorf.sk/ghosthost"
-MAP = "https://schoendorf.sk/map-viewer/20260920-01/"
+MAP = "https://schoendorf.sk/map-viewer/20261220-01/"
 TD = "https://maddog.sk/taxdrive/"
 
 
@@ -154,8 +154,8 @@ def page(lang):
 
 <section id="ghosthost">
 <div class="case gh"><div class="top"><div><h2>GhostHost</h2></div><div>
-<p>{t("Systém na mieru pre Schöndorf Hostel v Bratislave. Rezervácia, check-in v mobile, jeden kód na bránu, izbu aj skrinku, platby a upratovanie.", "A custom system for Schöndorf Hostel in Bratislava. Booking, check-in on the phone, one code for the gate, room and locker, payments and cleaning.")}</p>
-<div class="acts"><a class="btn light" href="{GH}" {new}>{t("Ako to funguje", "How it works")}</a></div></div></div>
+<p>{t("Systém, na ktorom Schöndorf Hostel v Bratislave beží od roku 2019 bez recepcie. Rezervácia, check-in v mobile, jeden kód na bránu, izbu aj skrinku, platby, upratovanie a vlastné dverové terminály. Ponúkame ho aj ďalším prevádzkam: softvér, kompletné riešenie s inštaláciou alebo poradenstvo.", "The system Schöndorf Hostel in Bratislava has run on since 2019, with no reception desk. Booking, check-in on the phone, one code for the gate, room and locker, payments, cleaning and our own door terminals. Now open to other operators: software, a complete solution with installation, or consulting.")}</p>
+<div class="acts"><a class="btn light" href="{GH}" {new}>{t("Ako to funguje", "How it works")}</a><a class="btn line" href="{GH}#partners" {new}>{t("Pre prevádzkovateľov", "For operators")}</a></div></div></div>
 <div class="use"><figure><figcaption><b>{ghstats.share(sk)}</b><span>{t("otvorení dverí z mobilu je medzi 20:00 a 8:00. Vtedy, keď by recepcia potrebovala večernú a nočnú zmenu.", "of phone door openings happen between 20:00 and 8:00, when a reception desk would need evening and night shifts.")}</span></figcaption>
 {ghstats.bars(sk)}
 <p class="src"><i></i>{t("večer a noc", "evening and night")} <i></i>{t("deň", "day")}<span>{t(f"{ghstats.total(sk)} otvorení za 29 dní, 17. 11. – 15. 12. 2026", f"{ghstats.total(sk)} openings in 29 days, 17 Nov – 15 Dec 2026")}</span></p></figure>
